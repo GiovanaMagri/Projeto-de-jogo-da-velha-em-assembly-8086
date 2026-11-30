@@ -1,4 +1,4 @@
-# Projeto-de-jogo-da-velha-em-assembly-8086
+# Projeto-jogo-da-velha-em-assembly-8086
 <div align="center">
 
 # 🎮 JOGO DA VELHA
