@@ -1,27 +1,3 @@
-; ==========================================================
-;                 JOGO DA VELHA - ASSEMBLY 8086
-; ==========================================================
-; Universidade: PUC-Campinas
-; Curso: Engenharia da Computacao
-; Disciplina: Organizacao de Sistemas Computacionais
-;
-; Arquitetura: Intel 8086 - 16 bits
-; Compilador: MASM 6.11
-;
-; Funcionalidades:
-;   - Jogador contra jogador
-;   - Jogador contra computador
-;   - Dois niveis de dificuldade
-;   - Escolha entre X e O
-;   - Inteligencia de ataque e defesa
-;   - Placar acumulado
-;   - Validacao de entradas
-;   - Verificacao de vitoria e empate
-;   - Interface com cores
-;   - Revanche e identificacao dos jogadores
-;   - Exibicao das casas vencedoras
-; ==========================================================
-
 .8086
 .model small
 .stack 100h
@@ -32,85 +8,30 @@ ui_cab_1 db '                                                                   
 ui_cab_2 db '                                                                            ',0
 ui_cab_3 db 'J O G O  D A  V E L H A',0
 ui_cab_4 db 'PUC-CAMPINAS  /  ASSEMBLY 8086',0
-ui_menu_0 db '+--------------------------------------------------+',0
-ui_menu_1 db '|                                                  |',0
-ui_menu_2 db '|                                                  |',0
-ui_menu_3 db '|                                                  |',0
-ui_menu_4 db '|                                                  |',0
-ui_menu_5 db '|                                                  |',0
-ui_menu_6 db '|                                                  |',0
-ui_menu_7 db '|                                                  |',0
-ui_menu_8 db '|                                                  |',0
-ui_menu_9 db '|                                                  |',0
-ui_menu_10 db '|                                                  |',0
-ui_menu_11 db '|                                                  |',0
-ui_menu_12 db '|                                                  |',0
-ui_menu_13 db '|                                                  |',0
-ui_menu_14 db '+--------------------------------------------------+',0
-ui_menu_15 db '1   JOGADOR CONTRA JOGADOR',0
-ui_menu_16 db '2   JOGADOR CONTRA COMPUTADOR',0
-ui_menu_17 db '3   EXIBIR PLACAR',0
-ui_menu_18 db '4   ZERAR PLACAR',0
-ui_menu_19 db '5   INSTRUCOES',0
-ui_menu_21 db '0   SAIR',0
-ui_menu_22 db 'Escolha uma opcao:',0
-ui_jogo_0 db '+-----------------------------------+',0
-ui_jogo_1 db '|                                   |',0
-ui_jogo_2 db '|                                   |',0
-ui_jogo_3 db '|                                   |',0
-ui_jogo_4 db '|                                   |',0
-ui_jogo_5 db '|                                   |',0
-ui_jogo_6 db '|                                   |',0
-ui_jogo_7 db '|                                   |',0
-ui_jogo_8 db '|                                   |',0
-ui_jogo_9 db '|                                   |',0
-ui_jogo_10 db '|                                   |',0
-ui_jogo_11 db '|                                   |',0
-ui_jogo_12 db '|                                   |',0
-ui_jogo_13 db '|                                   |',0
-ui_jogo_14 db '+-----------------------------------+',0
-ui_jogo_15 db '+----------------------------+',0
-ui_jogo_16 db '|                            |',0
-ui_jogo_17 db '|                            |',0
-ui_jogo_18 db '|                            |',0
-ui_jogo_19 db '|                            |',0
-ui_jogo_20 db '|                            |',0
-ui_jogo_21 db '|                            |',0
-ui_jogo_22 db '|                            |',0
-ui_jogo_23 db '+----------------------------+',0
-ui_jogo_24 db '+----------------------------+',0
-ui_jogo_25 db '|                            |',0
-ui_jogo_26 db '|                            |',0
-ui_jogo_27 db '|                            |',0
-ui_jogo_28 db '+----------------------------+',0
-ui_jogo_29 db 'PLACAR DA SESSAO',0
-ui_jogo_30 db 'Vitorias X:',0
-ui_jogo_31 db 'Vitorias O:',0
-ui_jogo_32 db 'Empates:',0
-ui_jogo_33 db 'Jogadas:',0
-ui_jogo_34 db '-----------+-----------+-----------',0
-ui_jogo_35 db '-----------+-----------+-----------',0
-ui_jogo_36 db '|',0
-ui_jogo_37 db '|',0
-ui_jogo_38 db '|',0
-ui_jogo_39 db '|',0
-ui_jogo_40 db '|',0
-ui_jogo_41 db '|',0
-ui_jogo_42 db '|',0
-ui_jogo_43 db '|',0
-ui_jogo_44 db '|',0
-ui_jogo_45 db '|',0
-ui_jogo_46 db '|',0
-ui_jogo_47 db '|',0
-ui_jogo_48 db '|',0
-ui_jogo_49 db '|',0
-ui_jogo_50 db '|',0
-ui_jogo_51 db '|',0
-ui_jogo_52 db '|',0
-ui_jogo_53 db '|',0
-ui_jogo_54 db '1-9: jogar   0: sair',0
-ui_jogo_55 db 'OSC  /  MODO VIDEO TEXTO 80x25',0
-ui_pos dw 090Ch,0918h,0924h,0D0Ch,0D18h,0D24h,110Ch,1118h,1124h
+borda_menu db '+--------------------------------------------------+',0
+interior_menu db '|                                                  |',0
+op_dupla db '1   JOGADOR CONTRA JOGADOR',0
+op_cpu db '2   JOGADOR CONTRA COMPUTADOR',0
+op_placar db '3   EXIBIR PLACAR',0
+op_zerar db '4   ZERAR PLACAR',0
+op_instrucoes db '5   INSTRUCOES',0
+op_sair db '0   SAIR',0
+op_escolha db 'Escolha uma opcao:',0
+borda_tabuleiro db '+-----------------------------------+',0
+interior_tabuleiro db '|                                   |',0
+borda_painel db '+----------------------------+',0
+interior_painel db '|                            |',0
+titulo_placar db 'PLACAR DA SESSAO',0
+texto_pontos_x db 'Vitorias X:',0
+texto_pontos_o db 'Vitorias O:',0
+texto_empates db 'Empates:',0
+texto_jogadas db 'Jogadas:',0
+divisao_horizontal db '-----------+-----------+-----------',0
+divisao_vertical db '|',0
+texto_controles db '1-9: jogar   0: sair',0
+; Linha e coluna de cada casa
+linhas_casas db 9,9,9,13,13,13,17,17,17
+colunas_casas db 12,24,36,12,24,36,12,24,36
 ui_status db 'VEZ: ',0
 ui_p1 db 'JOGADOR 1',0
 ui_p2 db 'JOGADOR 2',0
@@ -132,9 +53,7 @@ ui_o db ' OOO ',0,'O   O',0,' OOO ',0
 ui_num db 6 dup(0)
 ui_marca db 2 dup(0)
 
-; ==========================================================
 ; MENSAGENS DA INTERFACE
-; ==========================================================
 
 titulo db 13,10
        db '====================================================',13,10
@@ -217,9 +136,7 @@ barra db ' | $'
 linha db 13,10,'---+---+---',13,10,'$'
 pula db 13,10,'$'
 
-; ==========================================================
 ; ESTRUTURAS DE DADOS
-; ==========================================================
 
 ; Matriz 3x3 representada por nove bytes consecutivos.
 ;
@@ -278,141 +195,46 @@ placar_o dw 0
 placar_empates dw 0
 total_partidas dw 0
 
-; ==========================================================
 ; SEGMENTO DE CODIGO
-; ==========================================================
-
-; Vetores de ponteiros, posicoes e atributos da tela menu.
-layout_menu dw OFFSET ui_menu_0,060Eh,00Bh
-    dw OFFSET ui_menu_1,070Eh,00Bh
-    dw OFFSET ui_menu_2,080Eh,00Bh
-    dw OFFSET ui_menu_3,090Eh,00Bh
-    dw OFFSET ui_menu_4,0A0Eh,00Bh
-    dw OFFSET ui_menu_5,0B0Eh,00Bh
-    dw OFFSET ui_menu_6,0C0Eh,00Bh
-    dw OFFSET ui_menu_7,0D0Eh,00Bh
-    dw OFFSET ui_menu_8,0E0Eh,00Bh
-    dw OFFSET ui_menu_9,0F0Eh,00Bh
-    dw OFFSET ui_menu_10,100Eh,00Bh
-    dw OFFSET ui_menu_11,110Eh,00Bh
-    dw OFFSET ui_menu_12,120Eh,00Bh
-    dw OFFSET ui_menu_13,130Eh,00Bh
-    dw OFFSET ui_menu_14,140Eh,00Bh
-    dw OFFSET ui_menu_15,0713h,00Fh
-    dw OFFSET ui_menu_16,0913h,00Fh
-    dw OFFSET ui_menu_17,0B13h,00Fh
-    dw OFFSET ui_menu_18,0D13h,00Fh
-    dw OFFSET ui_menu_19,0F13h,00Fh
-    dw OFFSET ui_menu_21,1113h,00Fh
-    dw OFFSET ui_menu_22,1610h,00Eh
-    dw OFFSET ui_modo_t,150Fh,0Bh
-
-; Vetores de ponteiros, posicoes e atributos da tela partida.
-layout_partida dw OFFSET ui_jogo_0,0605h,00Bh
-    dw OFFSET ui_jogo_1,0705h,00Bh
-    dw OFFSET ui_jogo_2,0805h,00Bh
-    dw OFFSET ui_jogo_3,0905h,00Bh
-    dw OFFSET ui_jogo_4,0A05h,00Bh
-    dw OFFSET ui_jogo_5,0B05h,00Bh
-    dw OFFSET ui_jogo_6,0C05h,00Bh
-    dw OFFSET ui_jogo_7,0D05h,00Bh
-    dw OFFSET ui_jogo_8,0E05h,00Bh
-    dw OFFSET ui_jogo_9,0F05h,00Bh
-    dw OFFSET ui_jogo_10,1005h,00Bh
-    dw OFFSET ui_jogo_11,1105h,00Bh
-    dw OFFSET ui_jogo_12,1205h,00Bh
-    dw OFFSET ui_jogo_13,1305h,00Bh
-    dw OFFSET ui_jogo_14,1405h,00Bh
-    dw OFFSET ui_jogo_15,062Dh,00Bh
-    dw OFFSET ui_jogo_16,072Dh,00Bh
-    dw OFFSET ui_jogo_17,082Dh,00Bh
-    dw OFFSET ui_jogo_18,092Dh,00Bh
-    dw OFFSET ui_jogo_19,0A2Dh,00Bh
-    dw OFFSET ui_jogo_20,0B2Dh,00Bh
-    dw OFFSET ui_jogo_21,0C2Dh,00Bh
-    dw OFFSET ui_jogo_22,0D2Dh,00Bh
-    dw OFFSET ui_jogo_23,0E2Dh,00Bh
-    dw OFFSET ui_jogo_24,102Dh,00Bh
-    dw OFFSET ui_jogo_25,112Dh,00Bh
-    dw OFFSET ui_jogo_26,122Dh,00Bh
-    dw OFFSET ui_jogo_27,132Dh,00Bh
-    dw OFFSET ui_jogo_28,142Dh,00Bh
-    dw OFFSET ui_jogo_29,0731h,00Bh
-    dw OFFSET ui_jogo_30,0930h,00Ch
-    dw OFFSET ui_jogo_31,0A30h,00Ah
-    dw OFFSET ui_jogo_32,0B30h,00Fh
-    dw OFFSET ui_jogo_33,0C30h,00Fh
-    dw OFFSET ui_jogo_34,0B07h,00Bh
-    dw OFFSET ui_jogo_35,0F07h,00Bh
-    dw OFFSET ui_jogo_36,0812h,00Bh
-    dw OFFSET ui_jogo_37,081Eh,00Bh
-    dw OFFSET ui_jogo_38,0912h,00Bh
-    dw OFFSET ui_jogo_39,091Eh,00Bh
-    dw OFFSET ui_jogo_40,0A12h,00Bh
-    dw OFFSET ui_jogo_41,0A1Eh,00Bh
-    dw OFFSET ui_jogo_42,0C12h,00Bh
-    dw OFFSET ui_jogo_43,0C1Eh,00Bh
-    dw OFFSET ui_jogo_44,0D12h,00Bh
-    dw OFFSET ui_jogo_45,0D1Eh,00Bh
-    dw OFFSET ui_jogo_46,0E12h,00Bh
-    dw OFFSET ui_jogo_47,0E1Eh,00Bh
-    dw OFFSET ui_jogo_48,1012h,00Bh
-    dw OFFSET ui_jogo_49,101Eh,00Bh
-    dw OFFSET ui_jogo_50,1112h,00Bh
-    dw OFFSET ui_jogo_51,111Eh,00Bh
-    dw OFFSET ui_jogo_52,1212h,00Bh
-    dw OFFSET ui_jogo_53,121Eh,00Bh
-    dw OFFSET ui_jogo_54,1330h,007h
-    dw OFFSET ui_jogo_55,1605h,00Bh
 
 .code
 
 main proc
 
     ; Inicializa o segmento de dados.
-
     mov ax, @data
     mov ds, ax
 
-; ==========================================================
 ; MENU PRINCIPAL
-; ==========================================================
 
 menu_principal:
-
     call ui_menu
     call ler_menu
-
     cmp al, '0'
     jne testar_opcao1
     jmp sair
 
 testar_opcao1:
-
     cmp al, '1'
     jne testar_opcao2
     jmp modo_dois
 
 testar_opcao2:
-
     cmp al, '2'
     jne testar_opcao3
     jmp modo_computador
 
 testar_opcao3:
-
     cmp al, '3'
     jne testar_opcao4
     jmp exibir_placar
 
 testar_opcao4:
-
     cmp al, '4'
     jne testar_opcao5
     jmp zerar_placar
 
 testar_opcao5:
-
     cmp al, '5'
     jne opcao_invalida
     jmp exibir_instrucoes
@@ -422,165 +244,116 @@ opcao_invalida:
     call ler_menu
     jmp menu_principal
 
-; ==========================================================
 ; MODO JOGADOR CONTRA JOGADOR
-; ==========================================================
 
 modo_dois:
     call limpar_tela
-
     mov modo, 1
-
     call reiniciar_tabuleiro
-
     jmp escolher_marca
 
-; ==========================================================
 ; MODO JOGADOR CONTRA COMPUTADOR
-; ==========================================================
 
 modo_computador:
     call limpar_tela
-
     mov modo, 2
-
     call reiniciar_tabuleiro
 
 escolher_dificuldade:
-
     lea dx, menu_dificuldade
     call imprimir_texto
-
     call ler_tecla
-
     cmp al, '1'
     je nivel_facil
-
     cmp al, '2'
     je nivel_dificil
-
     lea dx, msg_erro
     call imprimir_texto
-
     jmp escolher_dificuldade
 
 nivel_facil:
-
     mov dificuldade, 1
     jmp escolher_marca
 
 nivel_dificil:
-
     mov dificuldade, 2
 
-; ==========================================================
 ; ESCOLHA DA MARCA
-; ==========================================================
 
 escolher_marca:
-
     lea dx, msg_marca
     cmp modo, 1
     jne mostrar_escolha_marca
     lea dx, msg_marca_pvp
 mostrar_escolha_marca:
     call imprimir_texto
-
     call ler_tecla
 
     ; Converte letras minusculas em maiusculas
     ; desligando o bit 5 do caractere ASCII.
-
     and al, 11011111b
-
     cmp al, 'X'
     je escolher_x
-
     cmp al, 'O'
     je escolher_o
-
     lea dx, msg_erro
     call imprimir_texto
-
     jmp escolher_marca
 
 escolher_x:
-
     mov jogador_humano, 'X'
     mov computador, 'O'
-
     jmp ciclo_jogo
 
 escolher_o:
-
     mov jogador_humano, 'O'
     mov computador, 'X'
 
-; ==========================================================
 ; CICLO PRINCIPAL DA PARTIDA
-; ==========================================================
 
 ciclo_jogo:
     call ui_partida
 
 decidir_turno:
     ; Verifica se existe computador na partida.
-
     cmp modo, 2
     jne turno_humano
 
     ; Compara a marca atual com a marca do computador.
-
     mov al, jogador_atual
     cmp al, computador
-
     je turno_cpu
 
 turno_humano:
-
     call jogada_humana
-
     cmp abandonou, 1
     jne verificar_resultado
-
     jmp partida_abandonada
 
 turno_cpu:
     call jogada_computador
 
-; ==========================================================
 ; VERIFICACAO DO RESULTADO
-; ==========================================================
 
 verificar_resultado:
 
     ; Somente jogadas validas incrementam o contador.
-
     inc jogadas
-
     call verificar_vitoria
-
     cmp vencedor, 0
     je verificar_empate
-
     jmp anunciar_vitoria
 
 verificar_empate:
-
     cmp jogadas, 9
     jne continuar_jogo
-
     jmp anunciar_empate
 
 continuar_jogo:
-
     call trocar_jogador
-
     jmp ciclo_jogo
 
-; ==========================================================
 ; RESULTADO: VITORIA
-; ==========================================================
 
 anunciar_vitoria:
     cmp vencedor, 'X'
@@ -616,32 +389,21 @@ revanche_invalida:
     call ui_mostrar_erro
     jmp perguntar_revanche
 
-; ==========================================================
 ; ABANDONO DA PARTIDA
-; ==========================================================
 
 partida_abandonada:
     call limpar_tela
-
     lea dx, msg_abandono
     call imprimir_texto
-
     call pausar
-
     jmp menu_principal
 
-; ==========================================================
 ; OPCOES ADICIONAIS DO MENU
-; ==========================================================
 
 exibir_placar:
-
     call limpar_tela
-
     call mostrar_placar
-
     call pausar
-
     jmp menu_principal
 
 zerar_placar:
@@ -658,108 +420,79 @@ confirmar_zerar:
     mov placar_o, 0
     mov placar_empates, 0
     mov total_partidas, 0
-
     lea dx, msg_zerado
     call imprimir_texto
-
     call pausar
-
     jmp menu_principal
 
 exibir_instrucoes:
-
     call limpar_tela
-
     lea dx, instrucoes
     call imprimir_texto
-
     call pausar
-
     jmp menu_principal
 
-; ==========================================================
 ; ENCERRAMENTO DO PROGRAMA
-; ==========================================================
 
 sair:
-
     call limpar_tela
-
     lea dx, msg_saida
     call imprimir_texto
 
     ; Funcao 4Ch da interrupcao 21h:
     ; encerra o programa e retorna ao DOS.
-
     mov ax, 4C00h
     int 21h
 
 main endp
 
-; ==========================================================
-; SUB-ROTINA: IMPRIMIR TEXTO
-; ==========================================================
+; Imprimir texto
 ; Entrada: DX = endereco da mensagem.
 ; Utiliza a funcao 09h do DOS.
 ; A mensagem deve terminar com '$'.
-; ==========================================================
 
 imprimir_texto proc near
-
     push ax
     push bx
     push cx
     push dx
     push si
-
     mov ah, 09h
     int 21h
-
     pop si
     pop dx
     pop cx
     pop bx
     pop ax
-
     ret
 
 imprimir_texto endp
 
-; ==========================================================
-; SUB-ROTINA: IMPRIMIR CARACTERE
-; ==========================================================
+; Imprimir caractere
 ; Entrada: DL = caractere ASCII.
 ; Utiliza a funcao 02h do DOS.
-; ==========================================================
 
 imprimir_caractere proc near
-
     push ax
     push bx
     push cx
     push dx
     push si
-
     mov ah, 02h
     int 21h
-
     pop si
     pop dx
     pop cx
     pop bx
     pop ax
-
     ret
 
 imprimir_caractere endp
 
-; ==========================================================
-; SUB-ROTINA: LER TECLA
-; ==========================================================
+; Ler tecla
 ; Saida: AL = caractere digitado.
 ; Ignora Enter e teclas estendidas.
 ; Nao exige confirmacao com Enter.
-; ==========================================================
 
 ler_tecla proc near
 
@@ -775,262 +508,189 @@ ler_novamente:
     je ler_novamente
 
 verificar_enter:
-
     cmp al, 13
     je ler_novamente
-
     cmp al, 10
     je ler_novamente
 
     ; Exibe o caractere digitado.
-
     push dx
-
     mov dl, al
     call imprimir_caractere
-
     pop dx
-
     ret
 
 ler_tecla endp
 
-; ==========================================================
-; SUB-ROTINA: PAUSAR
-; ==========================================================
+; Pausar
 
 pausar proc near
-
     push ax
     push dx
-
     lea dx, msg_fim
     call imprimir_texto
-
     xor ah, ah
     int 16h
 
 fim_pausa:
-
     pop dx
     pop ax
-
     ret
 
 pausar endp
 
-; ==========================================================
-; SUB-ROTINA: LIMPAR TELA
-; ==========================================================
+; Limpar tela
 ; Utiliza a interrupcao 10h da BIOS.
 ; Configura o modo texto de 80 colunas por 25 linhas.
 ; Em seguida aplica fundo preto e texto cinza.
-; ==========================================================
 
 limpar_tela proc near
-
     push ax
     push bx
     push cx
     push dx
-
     mov ax, 0003h
     int 10h
 
     ; Funcao 06h: limpa a area da tela.
     ; BH = atributo de cor.
     ; 07h = fundo preto e texto cinza.
-
     mov ax, 0600h
     mov bh, 07h
-
     mov cx, 0000h
     mov dx, 184Fh
-
     int 10h
 
     ; Posiciona o cursor no inicio da tela.
-
     mov ah, 02h
     mov bh, 0
     mov dx, 0000h
-
     int 10h
-
     pop dx
     pop cx
     pop bx
     pop ax
-
     ret
 
 limpar_tela endp
 
-; ==========================================================
-; SUB-ROTINA: REINICIAR TABULEIRO
-; ==========================================================
+; Reiniciar tabuleiro
 ; Restaura os caracteres de 1 a 9 e as variaveis
 ; relacionadas a uma nova partida.
-; ==========================================================
 
 reiniciar_tabuleiro proc near
-
     push ax
     push cx
     push si
-
     lea si, tabuleiro
-
     mov cx, 9
     mov al, '1'
 
 reiniciar_loop:
-
     mov [si], al
-
     inc si
     inc al
-
     loop reiniciar_loop
-
     mov jogador_atual, 'X'
     mov jogadas, 0
     mov vencedor, 0
     mov linha_vitoria, 0
     mov abandonou, 0
-
     pop si
     pop cx
     pop ax
-
     ret
 
 reiniciar_tabuleiro endp
 
-; ==========================================================
-; SUB-ROTINA: MOSTRAR TABULEIRO
-; ==========================================================
+; Mostrar tabuleiro
 ; Percorre a matriz utilizando BX como indice.
 ; CX controla a quantidade de linhas.
-; ==========================================================
 
 mostrar_tabuleiro proc near
-
     push ax
     push bx
     push cx
     push dx
-
     lea dx, pula
     call imprimir_texto
-
     xor bx, bx
     mov cx, 3
 
 mostrar_linha:
-
     mov dl, ' '
     call imprimir_caractere
 
     ; Primeira coluna.
-
     mov dl, tabuleiro[bx]
     call imprimir_caractere
-
     lea dx, barra
     call imprimir_texto
-
     inc bx
 
     ; Segunda coluna.
-
     mov dl, tabuleiro[bx]
     call imprimir_caractere
-
     lea dx, barra
     call imprimir_texto
-
     inc bx
 
     ; Terceira coluna.
-
     mov dl, tabuleiro[bx]
     call imprimir_caractere
-
     inc bx
 
     ; Nao desenha separador depois da ultima linha.
-
     cmp cx, 1
     je ultima_linha
-
     lea dx, linha
     call imprimir_texto
 
 ultima_linha:
-
     loop mostrar_linha
-
     lea dx, pula
     call imprimir_texto
-
     pop dx
     pop cx
     pop bx
     pop ax
-
     ret
 
 mostrar_tabuleiro endp
 
-; ==========================================================
-; SUB-ROTINA: MOSTRAR MODO DE JOGO
-; ==========================================================
+; Mostrar modo de jogo
 
 mostrar_modo proc near
-
     push dx
-
     cmp modo, 2
     je mostrar_modo_cpu
-
     lea dx, msg_modo1
     call imprimir_texto
-
     jmp fim_mostrar_modo
 
 mostrar_modo_cpu:
-
     lea dx, msg_modo2
     call imprimir_texto
-
     cmp dificuldade, 1
     jne mostrar_dificil
-
     lea dx, msg_facil
     call imprimir_texto
-
     jmp fim_mostrar_modo
 
 mostrar_dificil:
-
     lea dx, msg_dificil
     call imprimir_texto
 
 fim_mostrar_modo:
-
     pop dx
-
     ret
 
 mostrar_modo endp
 
-; ==========================================================
-; SUB-ROTINA: MOSTRAR IDENTIDADE
+; Mostrar identidade
 ; Entrada: AL = marca X ou O. Preserva DX e AL.
 ; No modo de dois jogadores, jogador_humano guarda a marca
 ; escolhida pelo jogador 1. X continua iniciando a partida.
-; ==========================================================
 mostrar_identidade proc near
     push dx
     cmp modo, 2
@@ -1051,12 +711,9 @@ imprimir_identidade:
     ret
 mostrar_identidade endp
 
-; ==========================================================
-; SUB-ROTINA: JOGADA HUMANA
-; ==========================================================
+; Jogada humana
 ; Valida a entrada, converte ASCII para indice e
 ; verifica se a casa esta disponivel.
-; ==========================================================
 
 jogada_humana proc near
 
@@ -1065,43 +722,32 @@ solicitar_jogada:
 
 interpretar_jogada:
     ; A tecla zero permite abandonar a partida.
-
     cmp al, '0'
     jne validar_posicao
-
     mov abandonou, 1
-
     ret
 
 validar_posicao:
 
     ; A entrada deve estar entre '1' e '9'.
-
     cmp al, '1'
     jb posicao_invalida
-
     cmp al, '9'
     ja posicao_invalida
 
     ; Conversao ASCII para indice de 0 a 8.
-
     sub al, '1'
-
     xor ah, ah
     mov bx, ax
 
     ; Verifica se a casa ja esta ocupada.
-
     call verificar_casa_livre
 
     jc casa_ocupada
 
     ; Registra a marca do jogador.
-
     mov al, jogador_atual
-
     mov tabuleiro[bx], al
-
     ret
 
 posicao_invalida:
@@ -1115,9 +761,7 @@ casa_ocupada:
 
 jogada_humana endp
 
-; ==========================================================
-; SUB-ROTINA: VERIFICAR CASA LIVRE
-; ==========================================================
+; Verificar casa livre
 ; Entrada: BX = indice da casa.
 ;
 ; Saida:
@@ -1125,34 +769,26 @@ jogada_humana endp
 ;   CF = 1: casa ocupada ou indice invalido.
 ;
 ; A Carry Flag e usada para retornar o resultado.
-; ==========================================================
 
 verificar_casa_livre proc near
-
     cmp bx, 9
     jae casa_nao_livre
-
     cmp tabuleiro[bx], 'X'
     je casa_nao_livre
-
     cmp tabuleiro[bx], 'O'
     je casa_nao_livre
 
     clc
-
     ret
 
 casa_nao_livre:
 
     stc
-
     ret
 
 verificar_casa_livre endp
 
-; ==========================================================
-; SUB-ROTINA: JOGADA DO COMPUTADOR
-; ==========================================================
+; Jogada do computador
 ;
 ; Nivel facil:
 ;   Seleciona uma casa livre a partir de um indice baseado no relogio.
@@ -1164,65 +800,48 @@ verificar_casa_livre endp
 ;   4. Prioriza os cantos.
 ;   5. Seleciona uma lateral disponivel.
 ;
-; ==========================================================
 
 jogada_computador proc near
-
     cmp dificuldade, 1
     jne estrategia_dificil
-
     jmp estrategia_facil
 
 estrategia_dificil:
 
     ; ETAPA 1: tenta vencer.
-
     mov al, computador
-
     call procurar_vitoria
 
     jc tentar_bloqueio
-
     jmp registrar_jogada_cpu
 
 tentar_bloqueio:
 
     ; ETAPA 2: simula a marca adversaria
     ; para identificar uma possivel derrota.
-
     mov al, jogador_humano
-
     call procurar_vitoria
 
     jc buscar_preferencia
-
     jmp registrar_jogada_cpu
 
 buscar_preferencia:
 
     ; ETAPA 3: centro, cantos e laterais.
-
     lea si, preferencia
     mov cx, 9
 
 loop_preferencia:
-
     xor bx, bx
     mov bl, [si]
-
     call verificar_casa_livre
 
     jnc registrar_jogada_cpu
-
     inc si
-
     loop loop_preferencia
-
     ret
 
-; ==========================================================
 ; ESTRATEGIA DO NIVEL FACIL
-; ==========================================================
 
 estrategia_facil:
 
@@ -1238,10 +857,8 @@ estrategia_facil:
     mov cx, 9
 
 buscar_facil:
-
     call verificar_casa_livre
     jnc registrar_jogada_cpu
-
     inc bx
     cmp bx, 9
     jb continuar_busca_facil
@@ -1251,24 +868,17 @@ continuar_busca_facil:
     loop buscar_facil
     jmp fim_jogada_cpu
 
-; ==========================================================
 ; REGISTRO DA JOGADA DO COMPUTADOR
-; ==========================================================
 
 registrar_jogada_cpu:
-
     mov al, computador
-
     mov tabuleiro[bx], al
 fim_jogada_cpu:
-
     ret
 
 jogada_computador endp
 
-; ==========================================================
-; SUB-ROTINA: PROCURAR VITORIA
-; ==========================================================
+; Procurar vitoria
 ; Entrada:
 ;   AL = marca que sera simulada (X ou O).
 ;
@@ -1281,119 +891,88 @@ jogada_computador endp
 ; A sub-rotina simula uma jogada em cada casa livre,
 ; verifica o resultado e restaura o valor original.
 ; Assim, a simulacao nao altera o tabuleiro real.
-; ==========================================================
 
 procurar_vitoria proc near
-
     push ax
     push cx
     push dx
     push si
-
     mov marca_teste, al
-
     xor bx, bx
 
 simular_casa:
-
     cmp bx, 9
     jae nenhuma_vitoria
-
     call verificar_casa_livre
 
     jc proxima_simulacao
 
     ; Salva o caractere original da casa.
-
     mov al, tabuleiro[bx]
     mov casa_original, al
 
     ; Realiza a jogada temporaria.
-
     mov al, marca_teste
     mov tabuleiro[bx], al
 
     ; Verifica se a simulacao resulta em vitoria.
-
     call verificar_vitoria
 
     ; Restaura a casa original.
-
     mov al, casa_original
     mov tabuleiro[bx], al
 
     ; Compara o vencedor com a marca simulada.
-
     mov al, marca_teste
-
     cmp vencedor, al
 
     ; Limpa o resultado temporario.
-
     mov vencedor, 0
     mov linha_vitoria, 0
-
     je encontrou_vitoria
 
 proxima_simulacao:
-
     inc bx
-
     jmp simular_casa
 
 encontrou_vitoria:
-
     pop si
     pop dx
     pop cx
     pop ax
 
     clc
-
     ret
 
 nenhuma_vitoria:
-
     mov vencedor, 0
     mov linha_vitoria, 0
-
     pop si
     pop dx
     pop cx
     pop ax
 
     stc
-
     ret
 
 procurar_vitoria endp
 
-; ==========================================================
-; SUB-ROTINA: TROCAR JOGADOR
-; ==========================================================
+; Trocar jogador
 ; Alterna a marca entre X e O.
-; ==========================================================
 
 trocar_jogador proc near
-
     cmp jogador_atual, 'X'
     je trocar_para_o
-
     mov jogador_atual, 'X'
-
     ret
 
 trocar_para_o:
-
     mov jogador_atual, 'O'
-
     ret
 
 trocar_jogador endp
 
-; ==========================================================
-; SUB-ROTINA: VERIFICAR VITORIA
-; ==========================================================
+; Verificar vitoria
 ;
 ; Analisa todas as oito combinacoes de vitoria:
 ;
@@ -1407,93 +986,67 @@ trocar_jogador endp
 ; Os registradores sao preservados na pilha.
 ; Isso permite chamar a sub-rotina durante
 ; a simulacao de jogadas do computador.
-; ==========================================================
 
 verificar_vitoria proc near
-
     push ax
     push bx
     push cx
     push dx
     push si
-
     mov vencedor, 0
     mov linha_vitoria, 0
-
     lea si, combinacoes
-
     mov cx, 8
 
 verificar_combinacao:
 
     ; Obtem o primeiro indice da combinacao.
-
     xor bx, bx
-
     mov bl, [si]
-
     mov al, tabuleiro[bx]
 
     ; A primeira casa deve possuir X ou O.
-
     cmp al, 'X'
     je comparar_segunda
-
     cmp al, 'O'
     jne proxima_combinacao
 
 comparar_segunda:
 
     ; Obtem a segunda casa.
-
     xor bx, bx
-
     mov bl, [si+1]
-
     cmp al, tabuleiro[bx]
-
     jne proxima_combinacao
 
     ; Obtem a terceira casa.
-
     xor bx, bx
-
     mov bl, [si+2]
-
     cmp al, tabuleiro[bx]
-
     jne proxima_combinacao
 
     ; Tres marcas iguais representam vitoria.
-
     mov vencedor, al
     mov linha_vitoria, si
-
     jmp fim_verificacao
 
 proxima_combinacao:
 
     ; Avanca tres bytes para a proxima combinacao.
-
     add si, 3
-
     loop verificar_combinacao
 
 fim_verificacao:
-
     pop si
     pop dx
     pop cx
     pop bx
     pop ax
-
     ret
 
 verificar_vitoria endp
 
-; ==========================================================
-; SUB-ROTINA: IMPRIMIR NUMERO DECIMAL
-; ==========================================================
+; Imprimir numero decimal
 ; Entrada: AX = numero inteiro sem sinal.
 ;
 ; O numero e dividido sucessivamente por 10.
@@ -1503,120 +1056,82 @@ verificar_vitoria endp
 ;
 ; Demonstra o funcionamento das instrucoes:
 ; DIV, PUSH, POP e LOOP.
-; ==========================================================
 
 imprimir_numero proc near
-
     push ax
     push bx
     push cx
     push dx
-
     mov bx, 10
-
     xor cx, cx
 
 converter_decimal:
-
     xor dx, dx
 
     ; DX:AX / BX
     ; AX recebe o quociente.
     ; DX recebe o resto.
-
     div bx
-
     push dx
-
     inc cx
-
     cmp ax, 0
-
     jne converter_decimal
 
 exibir_decimal:
-
     pop dx
 
     ; Converte o resto em caractere ASCII.
-
     add dl, '0'
-
     call imprimir_caractere
-
     loop exibir_decimal
-
     pop dx
     pop cx
     pop bx
     pop ax
-
     ret
 
 imprimir_numero endp
 
-; ==========================================================
-; SUB-ROTINA: MOSTRAR PLACAR
-; ==========================================================
+; Mostrar placar
 ; Exibe os contadores acumulados durante a sessao.
-; ==========================================================
 
 mostrar_placar proc near
-
     push ax
     push dx
-
     lea dx, msg_placar
     call imprimir_texto
 
     ; Vitorias de X.
-
     lea dx, msg_x
     call imprimir_texto
-
     mov ax, placar_x
     call imprimir_numero
 
     ; Vitorias de O.
-
     lea dx, msg_o
     call imprimir_texto
-
     mov ax, placar_o
     call imprimir_numero
 
     ; Empates.
-
     lea dx, msg_e
     call imprimir_texto
-
     mov ax, placar_empates
     call imprimir_numero
 
     ; Total de partidas finalizadas.
-
     lea dx, msg_total
     call imprimir_texto
-
     mov ax, total_partidas
     call imprimir_numero
-
     lea dx, pula
     call imprimir_texto
-
     pop dx
     pop ax
-
     ret
 
 mostrar_placar endp
 
-; ==========================================================
-; FIM DO PROGRAMA
-; ==========================================================
-
-
-; ==========================================================
 ; LEITURA DO TECLADO PELA BIOS
 ; AL retorna o caractere ASCII; ignora teclas estendidas e Enter.
 ler_menu proc near
@@ -1702,9 +1217,63 @@ ui_cab proc near
 ui_cab endp
 ui_menu proc near
     call ui_cab
-    lea di, layout_menu
-    mov cx, 23
-    call ui_layout
+    lea si, borda_menu
+    mov dh, 6
+    mov dl, 14
+    mov bl, 0Bh
+    call ui_texto
+    lea si, interior_menu
+    mov dh, 7
+    mov cx, 13
+linha_6_14:
+    call ui_texto
+    inc dh
+    loop linha_6_14
+    lea si, borda_menu
+    mov dh, 20
+    mov dl, 14
+    mov bl, 0Bh
+    call ui_texto
+    lea si, op_dupla
+    mov dh, 7
+    mov dl, 19
+    mov bl, 0Fh
+    call ui_texto
+    lea si, op_cpu
+    mov dh, 9
+    mov dl, 19
+    mov bl, 0Fh
+    call ui_texto
+    lea si, op_placar
+    mov dh, 11
+    mov dl, 19
+    mov bl, 0Fh
+    call ui_texto
+    lea si, op_zerar
+    mov dh, 13
+    mov dl, 19
+    mov bl, 0Fh
+    call ui_texto
+    lea si, op_instrucoes
+    mov dh, 15
+    mov dl, 19
+    mov bl, 0Fh
+    call ui_texto
+    lea si, op_sair
+    mov dh, 17
+    mov dl, 19
+    mov bl, 0Fh
+    call ui_texto
+    lea si, op_escolha
+    mov dh, 22
+    mov dl, 16
+    mov bl, 0Eh
+    call ui_texto
+    lea si, ui_modo_t
+    mov dh, 21
+    mov dl, 15
+    mov bl, 0Bh
+    call ui_texto
     ; Cursor abaixo do menu para telas de configuracao.
     mov ah, 02h
     xor bh, bh
@@ -1747,9 +1316,114 @@ ui_decimal endp
 
 ui_partida proc near
     call ui_cab
-    lea di, layout_partida
-    mov cx, 56
-    call ui_layout
+    lea si, borda_tabuleiro
+    mov dh, 6
+    mov dl, 5
+    mov bl, 0Bh
+    call ui_texto
+    lea si, interior_tabuleiro
+    mov dh, 7
+    mov cx, 13
+linha_6_5:
+    call ui_texto
+    inc dh
+    loop linha_6_5
+    lea si, borda_tabuleiro
+    mov dh, 20
+    mov dl, 5
+    mov bl, 0Bh
+    call ui_texto
+    lea si, borda_painel
+    mov dh, 6
+    mov dl, 45
+    mov bl, 0Bh
+    call ui_texto
+    lea si, interior_painel
+    mov dh, 7
+    mov cx, 7
+linha_6_45:
+    call ui_texto
+    inc dh
+    loop linha_6_45
+    lea si, borda_painel
+    mov dh, 14
+    mov dl, 45
+    mov bl, 0Bh
+    call ui_texto
+    lea si, borda_painel
+    mov dh, 16
+    mov dl, 45
+    mov bl, 0Bh
+    call ui_texto
+    lea si, interior_painel
+    mov dh, 17
+    mov cx, 3
+linha_16_45:
+    call ui_texto
+    inc dh
+    loop linha_16_45
+    lea si, borda_painel
+    mov dh, 20
+    mov dl, 45
+    mov bl, 0Bh
+    call ui_texto
+    lea si, titulo_placar
+    mov dh, 7
+    mov dl, 49
+    mov bl, 0Bh
+    call ui_texto
+    lea si, texto_pontos_x
+    mov dh, 9
+    mov dl, 48
+    mov bl, 0Ch
+    call ui_texto
+    lea si, texto_pontos_o
+    mov dh, 10
+    mov dl, 48
+    mov bl, 0Ah
+    call ui_texto
+    lea si, texto_empates
+    mov dh, 11
+    mov dl, 48
+    mov bl, 0Fh
+    call ui_texto
+    lea si, texto_jogadas
+    mov dh, 12
+    mov dl, 48
+    mov bl, 0Fh
+    call ui_texto
+    lea si, divisao_horizontal
+    mov dh, 11
+    mov dl, 7
+    mov bl, 0Bh
+    call ui_texto
+    lea si, divisao_horizontal
+    mov dh, 15
+    mov dl, 7
+    mov bl, 0Bh
+    call ui_texto
+    ; Linhas verticais entre as casas do tabuleiro.
+    lea si, divisao_vertical
+    mov bl, 0Bh
+    mov dh, 8
+    mov cx, 11
+linha_grade:
+    cmp dh, 11
+    je proxima_linha_grade
+    cmp dh, 15
+    je proxima_linha_grade
+    mov dl, 18
+    call ui_texto
+    mov dl, 30
+    call ui_texto
+proxima_linha_grade:
+    inc dh
+    loop linha_grade
+    lea si, texto_controles
+    mov dh, 19
+    mov dl, 48
+    mov bl, 07h
+    call ui_texto
     lea si, ui_dupla
     cmp modo, 2
     jne ui_exibe_modo
@@ -1765,9 +1439,8 @@ ui_exibe_modo:
 ui_casas:
     mov al, tabuleiro[di]
     mov ui_marca, al
-    mov bx, di
-    shl bx, 1
-    mov dx, ui_pos[bx]
+    mov dh, linhas_casas[di]
+    mov dl, colunas_casas[di]
     mov bl, 08h
     cmp al, 'X'
     jne ui_casa_o
@@ -1908,27 +1581,5 @@ ui_aviso proc near
     ret
 ui_aviso endp
 
-; Cada registro do vetor ocupa seis bytes: endereco, coordenada e cor.
-; DI aponta para o vetor; CX informa a quantidade de elementos.
-ui_layout proc near
-    push si
-    push dx
-    push bx
-    push di
-    push cx
-ui_layout_loop:
-    mov si, [di]
-    mov dx, [di+2]
-    mov bx, [di+4]
-    call ui_texto
-    add di, 6
-    loop ui_layout_loop
-    pop cx
-    pop di
-    pop bx
-    pop dx
-    pop si
-    ret
-ui_layout endp
 
 end main
